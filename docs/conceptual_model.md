@@ -211,7 +211,7 @@ The DES diagrams (process-flow view and event graph) are in
 | Provincial seats and occupancy probability | 40 @ 0.75 business, 140 @ 0.85 coach | `inputs.provincial_demand` |
 | Lead time before departure | truncated normal, μ = 75, σ² = 50, limits [0, 180] | `inputs.provincial_lead_time` |
 | Bags pmf (commuter / provincial) | (0.70, 0.25, 0.05) / (0.30, 0.50, 0.20) | `inputs.bags_pmf` |
-| Check-in components | boarding pass Exp(2), Exp(1) per bag, delay Exp(3) with probability 1.0 | `inputs.checkin` |
+| Check-in components | boarding pass Exp(2), Exp(1) per bag, delay Exp(3) with probability 0.1 (D4) | `inputs.checkin` |
 | Security time | Exp(3) | `inputs.security_mean_min` |
 
 **Fixed parameters**:

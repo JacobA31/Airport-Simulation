@@ -1,0 +1,3 @@
+config_file: config/alternatives/a2_coach3.yaml
+overrides: {}
+replications: 23

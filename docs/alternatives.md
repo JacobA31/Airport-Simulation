@@ -1,17 +1,16 @@
 # 10. Alternative-Policy Experiments and Comparison
 
-> **Draft, provisional numbers.** All numbers come from a 10-replication test run.
-> When Person B fixes the final replication count N, re-run
-> `python scripts/run_phase4.py --reps N` and `python scripts/compare_alternatives.py`,
-> then replace the numbers below with those in `results/phase4_tables.md`.
-> The table numbers in this section match that file.
+> Numbers come from the final runs with N = 23 replications per configuration
+> (chosen from the pilot, §8.5). They match `results/phase4_tables.md`, which
+> `python scripts/run_phase4.py --reps 23 --with-baseline` and
+> `python scripts/compare_alternatives.py` regenerate.
 
 ## 10.1 Decision area and alternatives
 
 The baseline (§9) has one clear bottleneck: the coach security lanes. At baseline
 inputs they receive 1.5 times the work they can do (offered load 1.50), their
 utilization is 0.997, and their queue grows all week to a mean wait of about
-1,630 minutes. Coach check-in keeps up (load 0.94 at `other_delay_prob` = 0.1, D4).
+1,620 minutes. Coach check-in keeps up (load 0.94 at `other_delay_prob` = 0.1, D4).
 The study therefore has one primary decision area (spec §8.2): **the number and
 allocation of security lanes** (D23).
 
@@ -51,30 +50,30 @@ estimated with **paired** confidence intervals: the CI of the per-replication
 difference, using `analysis.paired_difference_ci`. A difference is called
 significant when its 95% CI excludes zero. The common random numbers make these
 intervals much narrower than independent comparisons. For example, the profit
-difference A3 − Baseline has a half-width of $6.9k, while each profit estimate
-alone has a half-width of about $12–15k.
+difference A3 − Baseline has a half-width of $3.7k, while each profit estimate
+alone has a half-width of about $9–10k.
 
 ## 10.3 Results
 
-**Table 10.1: Principal KPIs** (mean ± 95% half-width, N = 10, provisional)
+**Table 10.1: Principal KPIs** (mean ± 95% half-width, N = 23)
 
 | Configuration | Coach security wait (min) | Provincial missed (%) | Coach security utilization | Profit ($/week) |
 |---|---|---|---|---|
-| Baseline (1+2) | 1,631.6 ± 53.9 | 83.9 ± 0.5 | 0.997 ± 0.001 | 2,764,440 ± 11,778 |
-| A1 (1+2, sharing) | 435.4 ± 52.8 | 83.5 ± 0.7 | 0.992 ± 0.001 | 3,085,570 ± 9,432 |
-| A2 (1+3) | 66.2 ± 19.5 | 68.2 ± 6.9 | 0.980 ± 0.006 | 3,195,430 ± 13,775 |
-| **A3 (1+3, sharing)** | **2.8 ± 0.3** | **40.9 ± 1.0** | **0.827 ± 0.004** | **3,211,830 ± 14,570** |
-| Check (1+4) | 1.7 ± 0.2 | 39.8 ± 1.1 | 0.739 ± 0.005 | 3,211,890 ± 14,586 |
+| Baseline (1+2) | 1,619.7 ± 29.1 | 83.9 ± 0.3 | 0.997 ± 0.001 | 2,764,976 ± 9,158 |
+| A1 (1+2, sharing) | 425.9 ± 27.5 | 83.0 ± 0.5 | 0.991 ± 0.001 | 3,087,115 ± 8,434 |
+| A2 (1+3) | 65.4 ± 10.5 | 68.2 ± 3.6 | 0.981 ± 0.003 | 3,194,580 ± 9,734 |
+| **A3 (1+3, sharing)** | **2.8 ± 0.2** | **41.0 ± 0.6** | **0.828 ± 0.003** | **3,211,684 ± 9,641** |
+| Check (1+4) | 1.7 ± 0.1 | 39.7 ± 0.6 | 0.740 ± 0.003 | 3,211,710 ± 9,645 |
 
 **Table 10.4: Effect of each change** (paired difference ± 95% half-width; * = significant)
 
 | Change | Coach security wait (min) | Provincial missed (pts) | Profit ($/week) | Commuters left behind | Business security wait (min) |
 |---|---|---|---|---|---|
-| Sharing on, 2 coach lanes (A1 − Baseline) | −1,196 ± 19* | −0.4 ± 0.5 | +321,130 ± 6,089* | +2,816 ± 108* | +3.0 ± 0.3* |
-| One more coach lane, no sharing (A2 − Baseline) | −1,565 ± 44* | −15.7 ± 6.6* | +430,990 ± 5,435* | +4,823 ± 333* | 0.0 |
-| Sharing on, 3 coach lanes (A3 − A2) | −63 ± 19* | −27.2 ± 6.6* | +16,400 ± 7,979* | +448 ± 236* | −2.8 ± 0.6* |
-| A3 − Baseline | −1,629 ± 54* | −43.0 ± 0.8* | +447,390 ± 6,872* | +5,271 ± 340* | −2.8 ± 0.6* |
-| Fourth lane instead of sharing (Check − A3) | −1.1 ± 0.2* | −1.1 ± 0.5* | +60 ± 97 | +8 ± 10 | +2.8 ± 0.6* |
+| Sharing on, 2 coach lanes (A1 − Baseline) | −1,194 ± 15* | −0.9 ± 0.5* | +322,139 ± 4,376* | +2,868 ± 62* | +2.9 ± 0.1* |
+| One more coach lane, no sharing (A2 − Baseline) | −1,554 ± 26* | −15.7 ± 3.5* | +429,604 ± 3,217* | +4,817 ± 179* | 0.0 |
+| Sharing on, 3 coach lanes (A3 − A2) | −63 ± 10* | −27.2 ± 3.4* | +17,104 ± 4,264* | +500 ± 155* | −2.8 ± 0.4* |
+| A3 − Baseline | −1,617 ± 29* | −42.9 ± 0.6* | +446,709 ± 3,730* | +5,317 ± 164* | −2.8 ± 0.4* |
+| Fourth lane instead of sharing (Check − A3) | −1.1 ± 0.1* | −1.3 ± 0.3* | +26 ± 40 | +7 ± 5* | +2.8 ± 0.4* |
 
 The full tables, including secondary measures (Table 10.2) and every
 configuration minus the baseline (Table 10.3), are in `results/phase4_tables.md`.
@@ -85,15 +84,15 @@ configuration minus the baseline (Table 10.3), are in `results/phase4_tables.md`
 is idle 75% of the time at baseline (utilization 0.25). Sharing lets coach
 passengers use that idle time and cuts the coach security wait by about 1,200
 minutes, but coach security is still overloaded (utilization 0.99) and the share
-of provincial passengers missing their flight does not change significantly
-(−0.4 ± 0.5 points). The business lane becomes almost fully busy (0.99), and
+of provincial passengers missing their flight falls by less than one point
+(−0.9 ± 0.5 points). The business lane becomes almost fully busy (0.99), and
 business passengers wait about 3 minutes longer.
 
 **A third coach lane (A2) removes the overload, but only just.** The coach
 security work is about 3.0 lanes' worth (offered load 1.5 on 2 lanes), so on 3
 lanes the offered load is 1.0: utilization is 0.98 and the system is critically
 loaded. Waits fall to about an
-hour, but they vary a lot between replications (missed: 68.2 ± 6.9%), as
+hour, but they vary a lot between replications (missed: 68.2 ± 3.6%), as
 expected for a queue running at full load.
 
 **A3 combines the two and gives the largest single improvement.** With a third
@@ -105,8 +104,8 @@ flights by a further 27 points compared with A2. Business passengers also gain
 
 **Sharing is worth almost a full lane.** A fourth coach lane instead of sharing
 (Check) improves the coach security wait by only 1.1 minutes and the
-missed-flight share by 1.1 points, and the profit difference is not significant
-(+$60 ± $97). The fourth lane mostly adds idle capacity (coach utilization 0.74)
+missed-flight share by 1.3 points, and the profit difference is not significant
+(+$26 ± $40). The fourth lane mostly adds idle capacity (coach utilization 0.74)
 and leaves the business lane idle again.
 
 **About 40% of provincial passengers still miss their flight under A3 and
@@ -118,9 +117,9 @@ this surge. This is outside the security decision area and is discussed in §12
 and §14.
 
 **Moving the bottleneck to the commuter gate.** Under the baseline, most
-commuters are still in the security queue: only 4,485 of 6,715 arriving commuters
-board within the week. Under A3, 6,577 board. More commuters now reach the gate,
+commuters are still in the security queue: only 4,494 of 6,719 arriving commuters
+board within the week. Under A3, 6,582 board. More commuters now reach the gate,
 where the hourly 40-seat flight matches the arrival rate of 40 per hour exactly.
 The gate queue therefore grows, and the number of commuters left behind at least
-once rises from about 430 to about 5,700 (mean gate wait 36 → 130 minutes). This
+once rises from about 430 to about 5,750 (mean gate wait 36 → 130 minutes). This
 is the main trade-off of every alternative and is discussed in §12.

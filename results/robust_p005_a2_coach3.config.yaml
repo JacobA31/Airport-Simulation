@@ -1,0 +1,4 @@
+config_file: config/alternatives/a2_coach3.yaml
+overrides:
+  inputs.checkin.other_delay_prob: 0.05
+replications: 23

@@ -1,0 +1,4 @@
+config_file: config/baseline.yaml
+overrides:
+  inputs.checkin.other_delay_prob: 0.2
+replications: 23

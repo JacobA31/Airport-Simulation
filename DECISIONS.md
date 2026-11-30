@@ -338,3 +338,24 @@ Observations:
   propose A3 as the recommendation; the team has not confirmed it yet.
 - `tests/test_verification.py` now checks the D20 sharing rule by hand (own pool
   first, then the other; nothing shared under `none`), because A1 and A3 depend on it.
+
+### Phase IV final runs (2026-11-30)
+- Person B's pilot set N = 23 (`docs/replication_design.md` §8.5). The baseline,
+  A1–A3, the 1+4 check and the D4 robustness runs were re-run with 23
+  replications (`scripts/run_phase4.py --reps 23 --with-baseline`). Replications
+  0–9 of `results/baseline.csv` are identical to B's `results/pilot.csv`.
+- `docs/alternatives.md` (§10) and `docs/tradeoffs_recommendation.md` (§12–13)
+  now use these numbers (`results/phase4_tables.md`). The 10-replication
+  conclusions above all hold. Two differences became significant: A1 − Baseline
+  on missed flights (−0.9 ± 0.5 points, still under one point) and Check − A3 on
+  commuters left behind (+7 ± 5).
+
+### D28 — Recommendation confirmed: A3 (2026-11-30)
+- **Options:** the baseline, A1, A2, A3 (D26).
+- **Chosen:** A3, 1 business + 3 coach security lanes with lane sharing
+  (`config/alternatives/a3_coach3_share.yaml`), confirmed by the team on the
+  N = 23 results. §13 is no longer marked as a draft.
+- **Rationale:** §13 and `results/phase4_tables.md`. A3 removes the coach security
+  bottleneck, matches a fourth lane with one lane fewer, and has the highest profit
+  of the three alternatives at every tested `other_delay_prob`.
+- **Consequence:** Person B's §11 sensitivity runs use A3 as the recommended policy.
