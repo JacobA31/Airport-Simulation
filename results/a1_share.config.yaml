@@ -1,0 +1,3 @@
+config_file: config/alternatives/a1_share.yaml
+overrides: {}
+replications: 23

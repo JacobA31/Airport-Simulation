@@ -1,0 +1,3 @@
+config_file: config/alternatives/a3_coach3_share.yaml
+overrides: {}
+replications: 23

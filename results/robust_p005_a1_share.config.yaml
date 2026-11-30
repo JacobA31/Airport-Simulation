@@ -1,0 +1,4 @@
+config_file: config/alternatives/a1_share.yaml
+overrides:
+  inputs.checkin.other_delay_prob: 0.05
+replications: 23

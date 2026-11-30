@@ -4,10 +4,10 @@ Discrete-event simulation of passenger processing at Smiths Falls / Montague
 Airport (SYSC 4005, Fall 2026 course project).
 
 > Status: the simulation core, input models (`rng.py`, `variates.py`), replication
-> runner, statistical analysis, and Person A's verification evidence
-> (`docs/verification.md`) are in place. The final replication count, the
-> alternatives, and the exact numbers used in the report are added as Phases III
-> and IV are completed (see "Reproducing the reported experiments").
+> runner, statistical analysis, verification evidence (`docs/verification.md`),
+> the final replication count (N = 23, `docs/replication_design.md`), and the
+> alternative-policy runs (`results/phase4_tables.md`) are in place. The
+> sensitivity runs (step 4 below) are added when §11 is completed.
 
 ## Setup
 
@@ -124,26 +124,27 @@ Every experiment is reproducible from one integer, `simulation.base_seed`
 
 ## Reproducing the reported experiments
 
-Fill in the final replication count `N` after the pilot (chosen from the
-confidence-interval half-width criterion, and the same for every experiment).
+The final replication count is N = 23 (`simulation.replications`), chosen from
+the pilot with the confidence-interval half-width criterion in
+`docs/replication_design.md` §8.5. Every experiment uses the same N and base_seed.
 
 ```bash
 # 1. Pilot (10 replications), used to choose N
 .venv/bin/python -m airport_sim.runner --reps 10 --out results/pilot.csv
-.venv/bin/python -m airport_sim.analysis results/pilot.csv --target-rel 0.05
+.venv/bin/python scripts/choose_n.py results/pilot.csv
 
-# 2. Baseline with N replications
-.venv/bin/python -m airport_sim.runner --reps N --out results/baseline.csv
+# 2. Baseline with N = 23 replications
+.venv/bin/python -m airport_sim.runner --reps 23 --out results/baseline.csv
 
 # 3. Each alternative (same N, same base_seed; see DECISIONS.md D26) and the D4
 #    robustness runs (other_delay_prob 0.05 and 0.2), then the §10/§12 tables
-.venv/bin/python scripts/run_phase4.py --reps N        # -> results/<alternative>.csv, results/robust_*.csv
+.venv/bin/python scripts/run_phase4.py --reps 23       # -> results/<alternative>.csv, results/robust_*.csv
 .venv/bin/python scripts/compare_alternatives.py       # -> results/phase4_tables.md
 
 # 4. Sensitivity: low / baseline / high commuter arrival rate, for the baseline and
 #    the recommended policy (add the policy's --set overrides to the same commands)
-.venv/bin/python -m airport_sim.runner --reps N --set inputs.commuter_arrival_rate_per_hour=30 --out results/sens_low.csv
-.venv/bin/python -m airport_sim.runner --reps N --set inputs.commuter_arrival_rate_per_hour=50 --out results/sens_high.csv
+.venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=30 --out results/sens_low.csv
+.venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=50 --out results/sens_high.csv
 
 # 5. Summaries and confidence intervals for the principal KPIs
 .venv/bin/python -m airport_sim.analysis results/baseline.csv --out results/baseline_summary.csv

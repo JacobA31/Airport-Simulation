@@ -338,3 +338,14 @@ Observations:
   propose A3 as the recommendation; the team has not confirmed it yet.
 - `tests/test_verification.py` now checks the D20 sharing rule by hand (own pool
   first, then the other; nothing shared under `none`), because A1 and A3 depend on it.
+
+### Phase IV final runs (2026-11-30)
+- Person B's pilot set N = 23 (`docs/replication_design.md` §8.5). The baseline,
+  A1–A3, the 1+4 check and the D4 robustness runs were re-run with 23
+  replications (`scripts/run_phase4.py --reps 23 --with-baseline`). Replications
+  0–9 of `results/baseline.csv` are identical to B's `results/pilot.csv`.
+- `docs/alternatives.md` (§10) and `docs/tradeoffs_recommendation.md` (§12–13)
+  now use these numbers (`results/phase4_tables.md`). The 10-replication
+  conclusions above all hold. Two differences became significant: A1 − Baseline
+  on missed flights (−0.9 ± 0.5 points, still under one point) and Check − A3 on
+  commuters left behind (+7 ± 5).

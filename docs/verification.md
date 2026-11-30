@@ -82,7 +82,9 @@ The checks run in two places:
   also confirms that the counts agree with the individual passenger records.
 - **On saved experiment output**, with `scripts/check_conservation.py results/*.csv`.
   On 2026-11-20 every model-output file passed: `pilot.csv` 10/10,
-  `alt_a.csv` 30/30, `low.csv` 30/30 replications.
+  `alt_a.csv` 30/30, `low.csv` 30/30 replications. On 2026-11-30 the final
+  N = 23 runs passed as well: `baseline.csv`, the four security-lane runs and
+  the eight D4 robustness runs, 23/23 replications each.
 
 `tests/test_verification.py::test_checker_detects_broken_identities` changes one
 count in a valid row and confirms that the checker reports it, so a passing
