@@ -10,7 +10,7 @@ All times are in minutes. Every input is a parameter in `config.yaml` (section `
 | Provincial passengers per flight | Binomial, drawn independently per cabin per flight | Business: n = 40, p = 0.75. Coach: n = 140, p = 0.85 | Binomial draw |
 | Provincial lead time (minutes before departure) | Truncated normal | Untruncated mean 75, variance 50 (SD ≈ 7.07), limits [0, 180] | Inverse transform (5.3) |
 | Checked bags, B | Discrete distribution on {0, 1, 2} | Commuter (0.70, 0.25, 0.05); provincial (0.30, 0.50, 0.20) | Inverse transform on the cumulative pmf |
-| Check-in service time | Sum of independent exponentials | Boarding pass mean 2; one mean-1 term per bag; other delays mean 3 | Sum of exponential draws |
+| Check-in service time | Sum of independent exponentials | Boarding pass mean 2; one mean-1 term per bag; other delays mean 3, applied to 10% of passengers | Sum of exponential draws |
 | Security service time | Exponential | Mean 3 per passenger | Exponential draw |
 
 ## 5.2 Inputs other than the lead time
@@ -25,9 +25,9 @@ All times are in minutes. Every input is a parameter in `config.yaml` (section `
 
 - boarding-pass processing, Exponential with mean 2;
 - bag processing, one independent Exponential with mean 1 for each checked bag (so a passenger with B bags receives a sum of B exponentials);
-- other problems/delays, Exponential with mean 3.
+- other problems/delays, Exponential with mean 3, applied to a passenger with probability 0.1.
 
-The components are assumed mutually independent and independent of the number of bags beyond their dependence on B. The handout gives no probability for "other problems", so the baseline applies this component to every passenger (`other_delay_prob: 1.0`). The mean check-in time is therefore 2 + B + 3, which averages 5.35 minutes for commuters and 5.90 minutes for provincial passengers.
+The components are assumed mutually independent and independent of the number of bags beyond their dependence on B. The handout gives no probability for "other problems", so the team set it to 0.1, one passenger in ten (`other_delay_prob: 0.1`, D4). The mean check-in time is therefore 2 + B + 0.3, which averages 2.65 minutes for commuters and 3.20 minutes for provincial passengers.
 
 **Security service time.** Exponential with mean 3 minutes, drawn independently for each passenger.
 
@@ -62,7 +62,7 @@ Each source of randomness uses its own stream: commuter arrivals, provincial sea
 | Commuter interarrival time | 1.5 min |
 | Provincial occupied seats | 30 (business), 119 (coach) |
 | Checked bags | 0.35 (commuter), 0.90 (provincial) |
-| Check-in time for B = 0, 1, 2 bags | 5, 6, 7 min |
+| Check-in time for B = 0, 1, 2 bags | 2.3, 3.3, 4.3 min |
 | Security time | 3 min |
 | Truncated-normal lead time | Closed-form truncated mean (≈ 75) |
 
@@ -77,7 +77,7 @@ The lead-time test also confirms that every variate lies in [0, 180] and that th
 ## 5.7 Assumptions recorded for this section
 
 - Demand is identical across the four provincial flight times.
-- Check-in components are independent exponentials; the "other delays" component applies to every passenger.
+- Check-in components are independent exponentials; the "other delays" component applies to 10% of passengers (D4).
 - Bag counts are independent across passengers and depend only on passenger type.
 - Provincial lead times are independent across passengers and truncated to [0, 180] minutes.
 - All input parameters are fixed by the project handout; none was estimated from data.

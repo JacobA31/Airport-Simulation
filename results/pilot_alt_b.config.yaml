@@ -1,0 +1,4 @@
+config_file: config/baseline.yaml
+overrides:
+  operations.security_lanes.coach: 4
+replications: 10

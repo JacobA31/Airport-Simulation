@@ -37,7 +37,7 @@ CFG = {
     "checkin": {
         "boarding_pass_mean_min": 2, # Exp, mean 2 min
         "per_bag_mean_min": 1, # one Exp(mean 1 min) per checked bag
-        "other_delay_prob": 1.0, #other delays
+        "other_delay_prob": 0.1, #other delays
         "other_delay_mean_min": 3,  #Exp, mean 3 min
     },
     "security_mean_min": 3, # Exp, mean 3 min
@@ -82,7 +82,7 @@ def test_bags_mean_and_support(ptype, theoretical_mean):
 # + other delays (3) = 2 + b + 3 minutes.
 def test_checkin_mean(b):
     v = make()
-    assert_mean([v.checkin_time(b) for _ in range(N)], 2 + b * 1 + 3)
+    assert_mean([v.checkin_time(b) for _ in range(N)], 2 + b * 1 + 0.3)
 
 # Exponential screening time with mean 3 min.
 def test_security_mean():
