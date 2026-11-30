@@ -142,7 +142,7 @@ the pilot with the confidence-interval half-width criterion in
 .venv/bin/python scripts/compare_alternatives.py       # -> results/phase4_tables.md
 
 # 4. Sensitivity: low / baseline / high commuter arrival rate, for the baseline and
-#    the recommended policy (add the policy's --set overrides to the same commands)
+#    the recommended policy A3 (repeat with --config config/alternatives/a3_coach3_share.yaml)
 .venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=30 --out results/sens_low.csv
 .venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=50 --out results/sens_high.csv
 
@@ -165,7 +165,7 @@ Each run writes `<name>.csv` (one row per replication, with the seed record) and
 | `airport_sim/runner.py` | runs N replications and saves the replication-level CSV |
 | `airport_sim/analysis.py` | means, t-based 95% CIs, half-widths, replication-count planning, paired differences |
 | `airport_sim/checks.py` | passenger-conservation identities on one replication's output |
-| `scripts/` | single-run, event-trace, conservation-check, Phase IV run (`run_phase4.py`) and comparison-table (`compare_alternatives.py`) scripts |
+| `scripts/` | single-run, event-trace, conservation-check, choice of N (`choose_n.py`), Phase IV run (`run_phase4.py`) and comparison-table (`compare_alternatives.py`) scripts |
 | `tests/` | pytest suite (random streams, variates against theoretical means, model, verification) |
 | `results/` | replication-level CSVs, summaries, and the config record for each run |
 | `docs/objectives.md`, `docs/scope.md`, `docs/principal_kpis.md`, `docs/assumptions_log.md` | report §1–3: objectives, scope, KPIs, assumptions log |

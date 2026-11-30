@@ -349,3 +349,13 @@ Observations:
   conclusions above all hold. Two differences became significant: A1 − Baseline
   on missed flights (−0.9 ± 0.5 points, still under one point) and Check − A3 on
   commuters left behind (+7 ± 5).
+
+### D28 — Recommendation confirmed: A3 (2026-11-30)
+- **Options:** the baseline, A1, A2, A3 (D26).
+- **Chosen:** A3, 1 business + 3 coach security lanes with lane sharing
+  (`config/alternatives/a3_coach3_share.yaml`), confirmed by the team on the
+  N = 23 results. §13 is no longer marked as a draft.
+- **Rationale:** §13 and `results/phase4_tables.md`. A3 removes the coach security
+  bottleneck, matches a fourth lane with one lane fewer, and has the highest profit
+  of the three alternatives at every tested `other_delay_prob`.
+- **Consequence:** Person B's §11 sensitivity runs use A3 as the recommended policy.

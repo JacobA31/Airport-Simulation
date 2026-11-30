@@ -159,8 +159,6 @@ security policy.
 
 # 13. Conclusions and Recommendation
 
-> **Draft. The recommendation is to be confirmed by the team.**
-
 **Recommendation: operate 1 business + 3 coach security lanes with lane sharing
 (A3).**
 
