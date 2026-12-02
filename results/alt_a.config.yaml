@@ -1,4 +1,5 @@
 config_file: config/baseline.yaml
 overrides:
-  operations.checkin_counters.coach: 4
-replications: 30
+  operations.security_lanes.coach: 3
+  finance.security_wage_per_hour: 35
+replications: 23

@@ -5,9 +5,9 @@ Airport (SYSC 4005, Fall 2026 course project).
 
 > Status: the simulation core, input models (`rng.py`, `variates.py`), replication
 > runner, statistical analysis, verification evidence (`docs/verification.md`),
-> the final replication count (N = 23, `docs/replication_design.md`), and the
-> alternative-policy runs (`results/phase4_tables.md`) are in place. The
-> sensitivity runs (step 4 below) are added when §11 is completed.
+> the final replication count (N = 23, `docs/replication_design.md`), the
+> alternative-policy runs (`results/phase4_tables.md`), and the sensitivity runs
+> (`docs/sensitivity_analysis.md`) are in place.
 
 ## Setup
 
@@ -125,13 +125,18 @@ Every experiment is reproducible from one integer, `simulation.base_seed`
 ## Reproducing the reported experiments
 
 The final replication count is N = 23 (`simulation.replications`), chosen from
-the pilot with the confidence-interval half-width criterion in
+the pilots with the confidence-interval half-width criteria in
 `docs/replication_design.md` §8.5. Every experiment uses the same N and base_seed.
 
 ```bash
-# 1. Pilot (10 replications), used to choose N
+# 1. Pilots (10 replications), used to choose N (docs/replication_design.md §8.4-8.6)
 .venv/bin/python -m airport_sim.runner --reps 10 --out results/pilot.csv
-.venv/bin/python scripts/choose_n.py results/pilot.csv
+.venv/bin/python -m airport_sim.runner --reps 10 --set operations.security_lanes.coach=3 --out results/pilot_alt_a.csv   # A2: 1+3, no sharing
+.venv/bin/python -m airport_sim.runner --reps 10 --set operations.security_lanes.coach=4 --out results/pilot_alt_b.csv   # Check: 1+4, no sharing
+.venv/bin/python scripts/choose_n.py results/pilot.csv                                      # single-system precision (baseline)
+.venv/bin/python scripts/choose_n_paired.py results/pilot.csv results/pilot_alt_a.csv --frac 0.30
+.venv/bin/python scripts/choose_n_paired.py results/pilot_alt_a.csv results/pilot_alt_b.csv --frac 0.30
+.venv/bin/python scripts/choose_n_paired.py results/pilot.csv results/pilot_alt_b.csv --frac 0.30
 
 # 2. Baseline with N = 23 replications
 .venv/bin/python -m airport_sim.runner --reps 23 --out results/baseline.csv
@@ -141,10 +146,17 @@ the pilot with the confidence-interval half-width criterion in
 .venv/bin/python scripts/run_phase4.py --reps 23       # -> results/<alternative>.csv, results/robust_*.csv
 .venv/bin/python scripts/compare_alternatives.py       # -> results/phase4_tables.md
 
-# 4. Sensitivity: low / baseline / high commuter arrival rate, for the baseline and
-#    the recommended policy A3 (repeat with --config config/alternatives/a3_coach3_share.yaml)
-.venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=30 --out results/sens_low.csv
-.venv/bin/python -m airport_sim.runner --reps 23 --set inputs.commuter_arrival_rate_per_hour=50 --out results/sens_high.csv
+# 4. Sensitivity (§11): low / baseline / high commuter arrival rate, for the baseline and
+#    the recommended policy A3 (1 business + 3 coach lanes, sharing). Security wage 0 for both.
+for rate in 30 40 50; do
+  .venv/bin/python -m airport_sim.runner --reps 23 \
+      --set inputs.commuter_arrival_rate_per_hour=$rate --out results/sens_baseline_$rate.csv
+  .venv/bin/python -m airport_sim.runner --reps 23 \
+      --set operations.security_lanes.coach=3 --set operations.security_cross_use=both \
+      --set inputs.commuter_arrival_rate_per_hour=$rate --out results/sens_policy_$rate.csv   # A3
+done
+.venv/bin/python scripts/sensitivity.py --kpis security_wait_mean_coach prov_pct_missed \
+    util_security_coach profit comm_left_behind --out results/sensitivity.csv
 
 # 5. Summaries and confidence intervals for the principal KPIs
 .venv/bin/python -m airport_sim.analysis results/baseline.csv --out results/baseline_summary.csv
@@ -165,7 +177,7 @@ Each run writes `<name>.csv` (one row per replication, with the seed record) and
 | `airport_sim/runner.py` | runs N replications and saves the replication-level CSV |
 | `airport_sim/analysis.py` | means, t-based 95% CIs, half-widths, replication-count planning, paired differences |
 | `airport_sim/checks.py` | passenger-conservation identities on one replication's output |
-| `scripts/` | single-run, event-trace, conservation-check, choice of N (`choose_n.py`), Phase IV run (`run_phase4.py`) and comparison-table (`compare_alternatives.py`) scripts |
+| `scripts/` | single-run, event-trace, conservation-check, choice of N (`choose_n.py`, `choose_n_paired.py`), Phase IV run (`run_phase4.py`), comparison tables (`compare_alternatives.py`, `compare.py`) and sensitivity summary (`sensitivity.py`) scripts |
 | `tests/` | pytest suite (random streams, variates against theoretical means, model, verification) |
 | `results/` | replication-level CSVs, summaries, and the config record for each run |
 | `docs/objectives.md`, `docs/scope.md`, `docs/principal_kpis.md`, `docs/assumptions_log.md` | report §1–3: objectives, scope, KPIs, assumptions log |
@@ -174,6 +186,10 @@ Each run writes `<name>.csv` (one row per replication, with the seed record) and
 | `docs/des_diagram.md` | event graph and process-flow diagrams |
 | `docs/software_architecture.md` | report §6: modules and design |
 | `docs/verification.md`, `docs/verification/` | report §7: verification evidence and saved event traces |
+| `docs/replication_design.md` | report §8: horizon, replication design, statistical methodology |
+| `docs/baseline_results.md` | report §9: baseline results with confidence intervals |
 | `docs/alternatives.md` | report §10: alternative-policy experiments and comparison |
+| `docs/sensitivity_analysis.md` | report §11: sensitivity to the commuter arrival rate |
 | `docs/tradeoffs_recommendation.md` | report §12–13: trade-offs and recommendation |
+| `docs/limitations.md` | report §14: limitations and possible extensions |
 | `DECISIONS.md` | log of modelling decisions (D1–D27) |

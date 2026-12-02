@@ -1,0 +1,5 @@
+config_file: config/baseline.yaml
+overrides:
+  operations.security_lanes.coach: 4
+  finance.security_wage_per_hour: 35
+replications: 23

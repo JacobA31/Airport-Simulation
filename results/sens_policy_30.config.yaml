@@ -1,0 +1,6 @@
+config_file: config/baseline.yaml
+overrides:
+  operations.security_lanes.coach: 3
+  operations.security_cross_use: both
+  inputs.commuter_arrival_rate_per_hour: 30
+replications: 23

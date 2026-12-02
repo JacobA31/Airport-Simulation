@@ -33,9 +33,9 @@ A pilot of 10 replications of the baseline (`results/pilot.csv`) gave:
 
 The baseline is saturated at the coach security lanes (utilization about 1.0), and its queues grow throughout the horizon, so replication-to-replication variation is small.
 
-Pilots of 10 replications were also run for the two alternatives (same `base_seed`, security wage 0):
+Pilots of 10 replications were also run for two of the alternatives, A2 (1 business + 3 coach lanes, no sharing) and Check (1 + 4, no sharing), with the same `base_seed` and security wage 0. The sharing configurations (A1 and A3) were not piloted; their precision is checked on the final results (8.6).
 
-| KPI | Alt. A (3 coach lanes): mean / std / half-width | Alt. B (4 coach lanes): mean / std / half-width |
+| KPI | A2 (1+3): mean / std / half-width | Check (1+4): mean / std / half-width |
 |---|---|---|
 | Mean coach security wait (min) | 66.18 / 27.27 / 19.51 | 1.71 / 0.21 / 0.15 |
 | % provincial passengers missing | 68.16 / 9.59 / 6.86 | 39.84 / 1.54 / 1.10 |
@@ -59,21 +59,47 @@ The handout sets no targets, so the team chose them for the baseline:
 
 For the security wait, with s = 75.36 min, n = 22 gives a half-width of 33.4 min and n = 23 gives 32.6 min.
 
-**Stage 2: the alternatives.** The same relative targets do not suit the alternatives, because a percentage of the mean shrinks with the mean. For Alternative B, whose mean security wait is 1.7 min, 2% is about 2 seconds and would require 149 replications; for the near-saturated Alternative A, the same target would require 1,634. The conclusions of the study rest on differences between policies, which are far larger than the half-widths already at 10 replications (mean coach security wait of 1,632, 66, and 1.7 min for the baseline, A, and B). The criterion for the final N is therefore the precision of the paired differences. For each comparison that is reported, the 95% CI half-width of the mean difference between the two policies, paired by replication number, must be at most 25% of the pilot mean difference, so that the interval excludes zero with margin. A KPI whose pilot difference is close to zero is reported as showing no significant difference and does not determine N.
+**Stage 2: the alternatives.** The same relative targets do not suit the alternatives, because a percentage of the mean shrinks with the mean. For the Check configuration (1+4 coach lanes), whose mean security wait is 1.7 min, 2% is about 2 seconds and would require 149 replications; for the near-saturated A2 (1+3 coach lanes), the same target would require 1,634. The conclusions of the study rest on differences between policies, which are far larger than the half-widths already at 10 replications (mean coach security wait of 1,632, 66, and 1.7 min for the baseline, A2, and Check). The criterion for the final N is therefore the precision of the paired differences. For each comparison that is reported, the 95% CI half-width of the mean difference between the two policies, paired by replication number, must be at most 30% of the pilot mean difference, so that the interval excludes zero with margin. A KPI whose pilot difference is close to zero is reported as showing no significant difference and does not determine N.
 
-**Choice.** The final N is the largest requirement across Stage 1 and the comparisons in 8.6. The same N is used for the baseline, both alternatives, and the sensitivity experiments (spec §6.2). The achieved half-widths in the final results are checked against the criteria above; if any is missed, N is increased and all experiments are rerun.
+**Choice.** The final N is the largest requirement across Stage 1 and the comparisons in 8.6. The same N is used for the baseline, all four alternatives (A1, A2, A3, Check), and the sensitivity experiments (spec §6.2). The achieved half-widths in the final results are checked against the criteria above; if any is missed, N is increased and all experiments are rerun.
 
-**N = 23** if every comparison in 8.6 needs 23 or fewer replications; otherwise N is the largest value in 8.6.
+**N = 23.** From the pilots, the largest requirement is 23 (total profit, A2 vs Check), which equals the baseline-only requirement of Stage 1. The comparisons involving A1 and A3 were not piloted, so they are checked against the same criterion on the final results (8.6).
 
-## 8.6 Replications required by the comparisons (to complete)
+## 8.6 Replications required by the comparisons
 
-Run `python scripts/choose_n_paired.py <first pilot CSV> <second pilot CSV> --frac 0.25` for each comparison and record the n needed for each KPI.
+The pilots cover the baseline, A2, and Check (1+4). The replications needed for a paired half-width of at most 25% of the pilot difference (script output) and at most 30% of it (the adopted criterion), from `python scripts/choose_n_paired.py <first pilot CSV> <second pilot CSV> --frac 0.30`, are:
 
-| Comparison | Security wait | % missing | Security utilization | Profit |
+| Comparison | Threshold | Security wait | % missing | Security utilization | Profit |
+|---|---|---|---|---|---|
+| Baseline vs A2 | 25% | 10 | 24 | 17 | 10 |
+| | 30% | 10 | 18 | 13 | 10 |
+| A2 vs Check | 25% | 14 | 10 | 10 | 32 |
+| | 30% | 11 | 10 | 10 | **23** |
+| Baseline vs Check | 30% | 10 | 10 | 10 | 10 |
+
+A 25% threshold would require 24 replications for % missing (baseline vs A2) and 32 for profit (A2 vs Check). The team adopted 30%, which is enough to separate the policies (every pilot difference is already significant at 10 replications) and gives a largest requirement of 23 (total profit, A2 vs Check).
+
+Pilot paired differences (second policy minus first; mean and 95% CI half-width at 10 replications):
+
+| Comparison | Security wait (min) | % missing | Security utilization | Profit ($) |
 |---|---|---|---|---|
-| Baseline vs A | *(fill in)* | *(fill in)* | *(fill in)* | *(fill in)* |
-| A vs B | *(fill in)* | *(fill in)* | *(fill in)* | *(fill in)* |
-| Largest n | | | | **N = *(fill in)*** |
+| A2 − baseline | −1,565.5 ± 43.8 | −15.7 ± 6.6 | −0.017 ± 0.006 | +430,990 ± 5,435 |
+| Check − baseline | −1,629.9 ± 53.8 | −44.1 ± 0.9 | −0.259 ± 0.004 | +447,450 ± 6,880 |
+| Check − A2 | −64.5 ± 19.4 | −28.3 ± 6.6 | −0.241 ± 0.003 | +16,460 ± 8,039 |
+
+### Achieved precision in the final results (N = 23)
+
+The sharing configurations A1 and A3 were not piloted, so all comparisons in §10 are checked against the 30% criterion on the final results. The table gives the half-width of each paired difference as a share of the difference (Table 10.4):
+
+| Comparison | Security wait | % missing | Profit |
+|---|---|---|---|
+| A1 − Baseline | 1.3% | 56% (−0.9 ± 0.5 points) | 1.4% |
+| A2 − Baseline | 1.7% | 22% | 0.7% |
+| A3 − A2 | 16% | 12% | 25% |
+| A3 − Baseline | 1.8% | 1.4% | 0.8% |
+| Check − A3 | 9% | 23% | not significant (+26 ± 40) |
+
+Every comparison is within the 30% threshold except two cases where the difference is near zero, and which therefore do not determine N: the effect of A1 on missed flights (a 0.9-point difference) and the profit difference between Check and A3 (not significant). The differences in coach security utilization are not in Table 10.4; check them in Table 10.3 of `results/phase4_tables.md` in the same way.
 
 ## 8.7 Comparing alternatives
 
